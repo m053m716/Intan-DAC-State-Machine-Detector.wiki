@@ -1,6 +1,13 @@
-This is the main testbench, developed within the same environment used to program the FPGA. It accurately simulates all registers and wires used in the in vivo FPGA implementation. This was particularly useful to reduce the need to synthesize the entire FPGA configuration every time changes occurred. 
+This is the main testbench, developed within the same environment used to program the FPGA. 
+
+It accurately simulates all registers and wires used in the in vivo FPGA implementation. This was particularly useful to reduce the need to synthesize the entire FPGA configuration every time changes occurred. 
+
+
 The core of the original Verilog code is the “main.v” module implementing a state machine that cycles through a pattern of 140 repeating states (managing all the communication from the RHS2116 to the USB and vice versa). 
-We implemented a testbench “main_mod_tb.v” that acts as the RHS2116 chip streaming data to the “main_reduced.v” module (a reduced version of the huge “main.v” module). This reduced module contains only 7 states, that are enough to communicate to the module “DAC_modified.v”. The “DAC_modified.v” module is a modified version of the original “DAC_output_scalable_HPF.v” module that filters the data and compares each sample with a user-defined threshold (for the single threshold spike detection). In addition to the original function of that module, our modified version checks whether the current counter of the spike detection state machine falls within the user-defined window limits for that specific module.
+
+
+We implemented a testbench “**main_mod_tb.v**” that acts as the RHS2116 chip streaming data to the “**main_reduced.v**” module (a reduced version of the huge “main.v” module). This reduced module contains only 7 states, that are enough to communicate to the module “**DAC_modified.v**”. The “**DAC_modified.v**” module is a modified version of the original “**DAC_output_scalable_HPF.v**” module that filters the data and compares each sample with a user-defined threshold (for the single threshold spike detection). In addition to the original function of that module, our modified version checks whether the current counter of the spike detection state machine falls within the user-defined window limits for that specific module.
+
 The testbench performs the following steps:
 1.	reads a binary file (16-bit words) encoding the amplifier data of a previous recording (or synthetic data);
 2.	Cycles through a reduced number of repeating states (with respect to the original 140 states);
